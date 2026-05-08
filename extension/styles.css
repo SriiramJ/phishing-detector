@@ -1,0 +1,94 @@
+/* ================================================================
+   styles.css  –  AI Phishing Detector  |  Gmail Injected Styles
+
+   The banner (#phishing-detector-label) is injected by content.js
+   as the next sibling of h2.hP (the Gmail subject line element).
+   These styles ensure it renders cleanly in that exact position.
+   ================================================================ */
+
+/* ── Banner container ── */
+#phishing-detector-label {
+  display:        flex !important;
+  align-items:    center !important;
+  gap:            8px !important;
+
+  /* Sit flush with the subject line width */
+  width:          100% !important;
+  box-sizing:     border-box !important;
+
+  padding:        9px 14px !important;
+
+  /* Top margin separates it from the subject; bottom margin
+     separates it from the sender/date row below */
+  margin:         6px 0 8px 0 !important;
+
+  border-radius:  6px !important;
+  border-width:   1px !important;
+  border-style:   solid !important;
+
+  font-family:    "Google Sans", Roboto, Arial, sans-serif !important;
+  font-size:      13px !important;
+  font-weight:    500 !important;
+  line-height:    1.4 !important;
+
+  /* Sit above Gmail's own elements if needed */
+  position:       relative !important;
+  z-index:        9999 !important;
+
+  box-shadow:     0 1px 4px rgba(0, 0, 0, 0.10) !important;
+  animation:      pd-slide-in 0.2s ease !important;
+}
+
+/* ── Slide-in animation ── */
+@keyframes pd-slide-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ── Icon (emoji) ── */
+#phishing-detector-label .pd-icon {
+  font-size:    16px !important;
+  line-height:  1 !important;
+  flex-shrink:  0 !important;
+}
+
+/* ── "AI Phishing Detector:" label ── */
+#phishing-detector-label .pd-title {
+  font-weight:  600 !important;
+  white-space:  nowrap !important;
+  flex-shrink:  0 !important;
+}
+
+/* ── Result text: Safe / Suspicious / Phishing ── */
+#phishing-detector-label .pd-label {
+  font-weight:  700 !important;
+  white-space:  nowrap !important;
+  flex-shrink:  0 !important;
+}
+
+/* ── Confidence score ── */
+#phishing-detector-label .pd-conf {
+  font-size:    12px !important;
+  opacity:      0.72 !important;
+  white-space:  nowrap !important;
+  flex-shrink:  0 !important;
+}
+
+/* ── Dismiss (×) button — pushed to the far right ── */
+#phishing-detector-label .pd-close {
+  margin-left:  auto !important;
+  background:   none !important;
+  border:       none !important;
+  cursor:       pointer !important;
+  font-size:    13px !important;
+  line-height:  1 !important;
+  opacity:      0.55 !important;
+  padding:      2px 4px !important;
+  color:        inherit !important;
+  flex-shrink:  0 !important;
+  transition:   opacity 0.15s ease !important;
+}
+
+#phishing-detector-label .pd-close:hover {
+  opacity: 1 !important;
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Phishing Detector</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 310px;
+      font-family: "Google Sans", Roboto, Arial, sans-serif;
+      font-size: 14px;
+      background: #f8f9fa;
+      color: #202124;
+    }
+
+    /* ── Header ── */
+    header {
+      background: linear-gradient(135deg, #1a73e8, #0d47a1);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header .logo { font-size: 22px; }
+    header h1   { font-size: 15px; font-weight: 600; line-height: 1.2; }
+    header p    { font-size: 11px; opacity: 0.8; margin-top: 2px; }
+
+    /* ── Content ── */
+    .content { padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+
+    /* ── Status Card ── */
+    #status-card {
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid #dadce0;
+      background: #fff;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    #status-icon  { font-size: 34px; margin-bottom: 6px; }
+    #status-label { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+    #status-conf  { font-size: 12px; color: #5f6368; }
+
+    /* Card color themes */
+    #status-card.safe       { background: #e6f4ea; border-color: #34a853; }
+    #status-card.suspicious { background: #fff8e1; border-color: #fbbc04; }
+    #status-card.phishing   { background: #fce8e6; border-color: #ea4335; }
+
+    #status-card.safe       #status-label { color: #1e7e34; }
+    #status-card.suspicious #status-label { color: #856404; }
+    #status-card.phishing   #status-label { color: #c5221f; }
+
+    /* ── Confidence Bar ── */
+    .bar-wrap {
+      margin-top: 10px;
+      background: #e8eaed;
+      border-radius: 4px;
+      height: 6px;
+      overflow: hidden;
+    }
+    #conf-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 4px;
+      background: #1a73e8;
+      transition: width 0.5s ease;
+    }
+    #status-card.safe       #conf-bar { background: #34a853; }
+    #status-card.suspicious #conf-bar { background: #fbbc04; }
+    #status-card.phishing   #conf-bar { background: #ea4335; }
+
+    /* ── Legend ── */
+    .legend-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #5f6368;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #3c4043;
+      margin-bottom: 5px;
+    }
+    .dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-green  { background: #34a853; }
+    .dot-yellow { background: #fbbc04; }
+    .dot-red    { background: #ea4335; }
+
+    /* ── Footer ── */
+    footer {
+      padding: 9px 16px;
+      font-size: 11px;
+      color: #80868b;
+      border-top: 1px solid #e8eaed;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="logo">🛡️</span>
+    <div>
+      <h1>AI Phishing Detector</h1>
+      <p>Real-time Gmail protection</p>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- Live result card -->
+    <div id="status-card">
+      <div id="status-icon">📧</div>
+      <div id="status-label">Waiting…</div>
+      <div id="status-conf">Open an email in Gmail to analyze</div>
+      <div class="bar-wrap"><div id="conf-bar"></div></div>
+    </div>
+
+    <!-- Label legend -->
+    <div>
+      <p class="legend-title">Label Guide</p>
+      <div class="legend-item">
+        <div class="dot dot-green"></div>
+        <span><strong>Safe</strong> — No threats detected</span>
+      </div>
+      <div class="legend-item">
+        <div class="dot dot-yellow"></div>
+        <span><strong>Suspicious</strong> — Possible risk, review carefully</span>
+      </div>
+      <div class="legend-item">
+        <div class="dot dot-red"></div>
+        <span><strong>Phishing</strong> — Malicious email, do not click links</span>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>Powered by DistilBERT + URL Heuristics</footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
